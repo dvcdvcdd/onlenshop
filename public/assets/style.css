@@ -1,0 +1,13 @@
+/* Gambar produk di kartu beranda: tinggi seragam, tidak gepeng */
+.product-img {
+    height: 180px;
+    object-fit: cover;
+}
+
+/* Gambar kecil di tabel (keranjang, admin produk) */
+.thumb {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 6px;
+}

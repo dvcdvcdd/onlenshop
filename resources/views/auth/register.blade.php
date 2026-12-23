@@ -1,39 +1,54 @@
-@extends('layouts.auth')
-
-@section('title', 'Daftar Akun - OnlineShop')
-@section('subtitle', 'Buat akun baru dalam hitungan detik')
+@extends('layouts.app')
+@section('title', 'Daftar Akun')
 
 @section('content')
-    @if ($errors->any())
-        <div class="alert alert-danger py-2 small">
-            {{ $errors->first() }}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h4 class="text-center fw-bold mb-4">Daftar Akun</h4>
+                <form action="{{ route('register') }}" method="post">
+                    @csrf
+                    <div class="mb-3">
+                        <label for="" class="form-label">Nama Lengkap</label>
+                        <input type="text" name="name" value="{{ old('name') }}"
+                        class="form-control @error('name') is-invalid @enderror">
+                        @error('name')
+                        <div class="invalid-feedback">{{ $message }}</div>
+
+                        @enderror
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="" class="form-label">Email</label>
+                        <input type="email" name="email" value="{{ old('email') }}"
+                        class="form-control @error('email') is-invalid @enderror">
+                        @error('email')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+                    <div class="mb-3">
+                        <label for="" class="form-label">Password</label>
+                        <input type="password" name="password"
+                        class="form-control @error('password') is-invalid @enderror">
+                        @error('password')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="" class="form-label">Konfirmasi Password</label>
+                        <input type="password" name="password_configuration"
+                        class="form-control">
+                    </div>
+                    <button class="btn btn-dark w-100" type="submit">Daftar</button>
+                </form>
+
+                <p class="text-center small mt-3 mb-0">
+                    Sudah punya akun? <a href="{{ route('login') }}">Login</a>
+                </p>
+            </div>
         </div>
-    @endif
-
-    <form action="{{ route('register') }}" method="POST">
-        @csrf
-
-        <div class="mb-3">
-            <label for="name" class="form-label small fw-semibold">Nama Lengkap</label>
-            <input type="text" id="name" name="name" class="form-control" placeholder="Nama lengkap Anda" value="{{ old('name') }}" required autofocus>
-        </div>
-
-        <div class="mb-3">
-            <label for="email" class="form-label small fw-semibold">Email</label>
-            <input type="email" id="email" name="email" class="form-control" placeholder="nama@email.com" value="{{ old('email') }}" required>
-        </div>
-
-        <div class="mb-4">
-            <label for="password" class="form-label small fw-semibold">Password</label>
-            <input type="password" id="password" name="password" class="form-control" placeholder="Minimal 8 karakter" required>
-        </div>
-
-        <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
-            Daftar Akun
-        </button>
-    </form>
-
-    <div class="text-center mt-4 small text-secondary">
-        Sudah punya akun? <a href="{{ route('login') }}" class="text-primary fw-semibold text-decoration-none">Masuk</a>
     </div>
+</div>
 @endsection

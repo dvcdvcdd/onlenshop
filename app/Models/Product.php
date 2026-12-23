@@ -12,4 +12,21 @@ class Product extends Model
     {
         return $this->belongsTo(Category::class);
     }
+
+    public function carts()
+    {
+        return $this->belongsTo(Cart::class);
+    }
+
+    public function orderItems()
+    {
+        return $this->hasMany(OrderItem::class);
+    }
+
+    public function imageurl(): string
+    {
+        return $this->image
+        ? asset('storage/' . $this->image)
+        :asset('assets/no-image.svg');
+    }
 }

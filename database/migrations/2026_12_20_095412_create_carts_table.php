@@ -13,9 +13,12 @@ return new class extends Migration
     {
         Schema::create('carts', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete;
             $table->unsignedBigInteger('product_id');
             $table->unsignedBigInteger('quantity');
             $table->timestamps();
+
+            $table->unique(['user_id', 'product_id']);
         });
     }
 

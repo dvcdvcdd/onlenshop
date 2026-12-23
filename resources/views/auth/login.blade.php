@@ -1,34 +1,35 @@
-@extends('layouts.auth')
-
-@section('title', 'Login - OnlineShop')
-@section('subtitle', 'Masuk ke akun Anda untuk melanjutkan')
+@extends('layouts.app')
+@section('title', 'Login')
 
 @section('content')
-    @if ($errors->any())
-        <div class="alert alert-danger py-2 small">
-            {{ $errors->first() }}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h4 class="text-center fw-bold mb-4">Login</h4>
+                <form action="{{ route('login') }}" method="post">
+                      @csrf
+
+                <div class="mb-3">
+                    <label for="" class="form-label">Password</label>
+                    <input type="password" name="password" class="form-control @error('password') is-invalid @enderror">
+                    @error('password')
+                    <div class="invalid-feedback">{{ $message }}</div>
+
+                    @enderror
+                </div>
+
+                <div class="mb-3 form-check">
+                    <input type="checkbox" name="remember" class="form-check-input" id="remember">
+                    <label for="remember" class="form-check-label">Ingat Saya</label>
+                </div>
+                <button type="submit" class="btn btn-dark w-100">Login</button>
+                </form>
+                <p class="text-center small mt-3 mb-0">
+                    Belum punya akun? <a href="{{ route('register') }}">Daftar di sini</a>
+                </p>
+            </div>
         </div>
-    @endif
-
-    <form action="{{ route('login') }}" method="POST">
-        @csrf
-
-        <div class="mb-3">
-            <label for="email" class="form-label small fw-semibold">Email</label>
-            <input type="email" id="email" name="email" class="form-control" placeholder="nama@email.com" value="{{ old('email') }}" required autofocus>
-        </div>
-
-        <div class="mb-4">
-            <label for="password" class="form-label small fw-semibold">Password</label>
-            <input type="password" id="password" name="password" class="form-control" placeholder="Masukkan password" required>
-        </div>
-
-        <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
-            Masuk
-        </button>
-    </form>
-
-    <div class="text-center mt-4 small text-secondary">
-        Belum punya akun? <a href="{{ route('register') }}" class="text-primary fw-semibold text-decoration-none">Daftar</a>
     </div>
+</div>
 @endsection

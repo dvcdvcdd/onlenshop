@@ -3,7 +3,7 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\View;
 class AppServiceProvider extends ServiceProvider
 {
     /**
@@ -19,6 +19,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        Paginator::useBootstrapFive();
+        View::composer('layouts.app', function ($view) {
+            $cartCount = auth()->check() ? auth()->user()->carts()->sum('quantity')
+            : 0;
+
+            $view->with('cartCount', $cartCount);
+        });
     }
 }

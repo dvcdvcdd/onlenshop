@@ -17,4 +17,9 @@ class Cart extends Model
     {
         return $this->belongsTo(Product::class);
     }
+
+    public function subtotal(): int
+    {
+        return $this->product->price * $this->quantity;
+    }
 }
